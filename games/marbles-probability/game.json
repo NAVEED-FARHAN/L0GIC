@@ -1,0 +1,14 @@
+{
+    "slug": "marbles-probability",
+    "title": "Marble Probability",
+    "difficulty": "easy",
+    "type": "probability",
+    "question": "A bag has 3 red marbles and 2 blue marbles. You draw 2 marbles without replacement. What's the probability both are red?",
+    "correctAnswer": "3/10",
+    "acceptableAnswers": [
+        "0.3",
+        "30%",
+        "6/20"
+    ],
+    "explanation": "P(1st red) = 3/5. P(2nd red | 1st red) = 2/4. Multiply: (3/5) × (2/4) = 6/20 = 3/10 = 30%."
+}

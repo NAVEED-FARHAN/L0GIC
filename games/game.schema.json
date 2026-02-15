@@ -1,0 +1,65 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+        "slug",
+        "title",
+        "difficulty",
+        "type",
+        "question",
+        "correctAnswer"
+    ],
+    "properties": {
+        "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+            "type": "string",
+            "minLength": 3
+        },
+        "difficulty": {
+            "type": "string",
+            "enum": [
+                "easy",
+                "medium",
+                "hard"
+            ]
+        },
+        "type": {
+            "type": "string",
+            "enum": [
+                "riddle",
+                "logic",
+                "probability",
+                "lateral-thinking"
+            ]
+        },
+        "question": {
+            "type": "string",
+            "minLength": 10
+        },
+        "imageUrl": {
+            "type": "string",
+            "format": "uri"
+        },
+        "correctAnswer": {
+            "type": "string"
+        },
+        "acceptableAnswers": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "hints": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "explanation": {
+            "type": "string"
+        }
+    }
+}

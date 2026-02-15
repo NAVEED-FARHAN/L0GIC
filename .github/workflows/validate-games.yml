@@ -1,0 +1,12 @@
+name: Validate Game JSONs
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 20
+      - run: npm install -g ajv-cli
+      - run: ajv validate -s games/game.schema.json -d "games/*/game.json"

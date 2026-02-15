@@ -1,0 +1,22 @@
+{
+    "games": [
+        {
+            "slug": "two-guards",
+            "title": "Two Guards",
+            "difficulty": "hard",
+            "type": "logic"
+        },
+        {
+            "slug": "milk-bottles",
+            "title": "Milk Bottles",
+            "difficulty": "medium",
+            "type": "logic"
+        },
+        {
+            "slug": "marbles-probability",
+            "title": "Marble Probability",
+            "difficulty": "easy",
+            "type": "probability"
+        }
+    ]
+}

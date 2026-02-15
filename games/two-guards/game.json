@@ -1,0 +1,13 @@
+{
+    "slug": "two-guards",
+    "title": "Two Guards",
+    "difficulty": "hard",
+    "type": "logic",
+    "question": "You're at a fork with two paths. One leads to treasure, one to doom. Two guards stand here: one always tells the truth, one always lies. You can ask ONE guard ONE question. What do you ask?",
+    "correctAnswer": "What would the other guard say if I asked which path leads to treasure?",
+    "acceptableAnswers": [
+        "If I asked the other guard which path leads to treasure, what would he say?",
+        "Which path would the other guard say leads to treasure?"
+    ],
+    "explanation": "Both guards will point to the doom path. The truth-teller reports the liar's lie; the liar lies about the truth-teller's answer. Take the opposite path!"
+}

@@ -1,0 +1,12 @@
+{
+    "slug": "milk-bottles",
+    "title": "Milk Bottles",
+    "difficulty": "medium",
+    "type": "logic",
+    "question": "You have two bottles: one holds 5 liters, one holds 3 liters. How do you measure exactly 4 liters?",
+    "correctAnswer": "Fill 5L, pour into 3L (leaving 2L in 5L bottle), empty 3L, pour 2L into 3L, fill 5L, pour into 3L until full (only 1L fits), leaving 4L in 5L bottle",
+    "acceptableAnswers": [
+        "fill 5, pour to 3, empty 3, pour remainder to 3, fill 5, top off 3, 4 remains"
+    ],
+    "explanation": "Fill 5L → pour into 3L (2L remain). Empty 3L, pour 2L into it. Fill 5L again, pour into 3L (only 1L fits). You now have 4L in the 5L bottle!"
+}

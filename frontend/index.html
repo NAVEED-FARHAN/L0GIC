@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle Library</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <h1>🧩 Puzzle Library</h1>
+    <div id="nav-links"></div>
+  </nav>
+  
+  <main id="puzzle-grid"></main>
+  
+  <script type="module">
+    const API = 'http://localhost:4000';
+    
+    async function loadManifest() {
+      const res = await fetch('/games/manifest.json');
+      const data = await res.json();
+      const grid = document.getElementById('puzzle-grid');
+      
+      data.games.forEach(game => {
+        const card = document.createElement('a');
+        card.href = `puzzle.html?slug=${game.slug}`;
+        card.className = 'puzzle-card';
+        card.innerHTML = `
+          <h3>${game.title}</h3>
+          <span class="difficulty ${game.difficulty}">${game.difficulty}</span>
+          <p>${game.type}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    
+    loadManifest();
+  </script>
+</body>
+</html>
