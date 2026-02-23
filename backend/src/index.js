@@ -17,6 +17,13 @@ app.use(cors({
 
 app.use(express.json());
 
+app.use((req, res, next) => {
+    if (req.method === 'POST') {
+        console.log(`POST ${req.url} - Body:`, JSON.stringify(req.body));
+    }
+    next();
+});
+
 app.use(session({
     store: new PgStore({ pool }),
     secret: process.env.SESSION_SECRET,

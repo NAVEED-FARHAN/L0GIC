@@ -1,6 +1,7 @@
 version: '3.8'
 services:
   db:
+    container_name: puzzle-library-db-1
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: postgres
@@ -8,6 +9,7 @@ services:
       POSTGRES_DB: puzzles
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d:ro
     ports:
       - "5432:5432"
     healthcheck:
@@ -17,6 +19,7 @@ services:
       retries: 5
 
   backend:
+    container_name: puzzle-library-backend-1
     build: ./backend
     ports:
       - "4000:4000"
@@ -32,6 +35,7 @@ services:
       - ./games:/app/games
 
   frontend:
+    container_name: puzzle-library-frontend-1
     image: nginx:alpine
     ports:
       - "3000:80"

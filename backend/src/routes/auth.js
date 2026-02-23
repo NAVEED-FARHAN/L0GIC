@@ -6,6 +6,7 @@ const router = express.Router();
 const BCRYPT_ROUNDS = parseInt(process.env.BCRYPT_ROUNDS || '10');
 
 router.post('/register', async (req, res) => {
+    console.log('Registering user:', req.body.username);
     const { username, email, password } = req.body;
 
     if (!username || !email || !password) {
@@ -22,6 +23,7 @@ router.post('/register', async (req, res) => {
         req.session.userId = result.rows[0].id;
         res.status(201).json({ user: result.rows[0] });
     } catch (err) {
+        console.error('REGISTRATION ERROR:', err);
         if (err.code === '23505') {
             return res.status(409).json({ error: 'Username or email already exists' });
         }
